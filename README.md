@@ -385,6 +385,46 @@ Se comprobo el rechazo de:
 
 En todos los casos el programa solicito nuevamente el parametro correspondiente y permitio continuar despues de ingresar un valor valido.
 
+
+### Acceso mediante multiples bloques indice
+
+Se realizo una prueba adicional utilizando:
+
+- disco de 16 MB
+- bloques de 1 KB
+- asignacion indexada
+- tamano minimo de archivo de 768 KB
+- tamano maximo de archivo de 768 KB
+
+Para ejecutar la prueba se utilizo:
+
+```
+printf '16\n1\n3\n768\n768\n' | ./simulador > /tmp/prueba_indices.txt
+```
+
+Cada archivo utiliza 768 bloques de datos y 4 bloques indice, considerando tambien el espacio ocupado por los punteros que conectan los bloques indice.
+
+Los resultados obtenidos fueron:
+
+```
+Utilizacion del disco: 98.95%
+Archivos creados: 26
+Archivos eliminados: 5
+Archivos actuales: 21
+Bloques de datos: 16128
+Bloques indice: 84
+Bloques ocupados: 16212/16384
+Bloques libres: 172
+Fragmentacion externa: 0.00%
+Consultas realizadas: 5
+Total de accesos: 14
+Promedio de accesos: 2.80
+```
+
+Durante la prueba se obtuvieron cuatro consultas de tres accesos y una consulta de dos accesos.
+
+Se comprobo que el programa puede recorrer mas de un bloque indice para localizar el bloque de datos solicitado. Tambien se verificaron las direcciones fisicas, los desplazamientos y la cantidad de accesos obtenidos.
+
 ## Estado actual
 
 Actualmente se encuentran implementados los tres mecanismos de asignacion, la representacion logica del disco, la creacion y eliminacion periodica de archivos, el acceso a posiciones logicas, el registro de fragmentacion externa y el calculo de las estadisticas finales.
@@ -403,4 +443,4 @@ La implementacion y las pruebas principales se encuentran terminadas.
 - El espacio sobrante que no alcanza para formar un bloque completo no se utiliza
 - Los accesos representan lecturas logicas de bloques simulados y no operaciones reales sobre un dispositivo de almacenamiento
 - Los resultados pueden variar entre ejecuciones debido al uso de valores aleatorios
-- La prueba de multiples bloques indice comprueba su reserva, pero no el recorrido entre ellos durante una consulta
+
